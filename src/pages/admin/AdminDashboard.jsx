@@ -69,10 +69,21 @@ const AdminDashboard = () => {
 
     const load = async () => {
         try {
+            const safeFetch = async (promise, defaultValue) => {
+                try {
+                    return await promise;
+                } catch (err) {
+                    console.error("AdminDashboard fetch component error:", err);
+                    return defaultValue;
+                }
+            };
             const [students, hostels, rooms, bookings, complaints, notifs] = await Promise.all([
-                getAllStudents(), getAllHostels(), getAllRooms(),
-                getAllBookingRequests(), getAllComplaints(),
-                getUserNotifications(currentUser.uid),
+                safeFetch(getAllStudents(), []),
+                safeFetch(getAllHostels(), []),
+                safeFetch(getAllRooms(), []),
+                safeFetch(getAllBookingRequests(), []),
+                safeFetch(getAllComplaints(), []),
+                safeFetch(getUserNotifications(currentUser.uid), []),
             ]);
             setData({ students, hostels, rooms, bookings, complaints });
             setNotifications(notifs);

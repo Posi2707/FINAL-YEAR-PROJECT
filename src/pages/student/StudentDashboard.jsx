@@ -69,11 +69,19 @@ const StudentDashboard = () => {
 
     const load = async () => {
         try {
+            const safeFetch = async (promise, defaultValue) => {
+                try {
+                    return await promise;
+                } catch (err) {
+                    console.error("StudentDashboard fetch component error:", err);
+                    return defaultValue;
+                }
+            };
             const [books, comps, att, notifs] = await Promise.all([
-                getStudentBookings(currentUser.uid),
-                getStudentComplaints(currentUser.uid),
-                getStudentAttendance(currentUser.uid),
-                getUserNotifications(currentUser.uid),
+                safeFetch(getStudentBookings(currentUser.uid), []),
+                safeFetch(getStudentComplaints(currentUser.uid), []),
+                safeFetch(getStudentAttendance(currentUser.uid), []),
+                safeFetch(getUserNotifications(currentUser.uid), []),
             ]);
             setBooking(books[0] || null);
             setComplaints(comps);

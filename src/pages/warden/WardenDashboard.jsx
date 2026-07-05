@@ -69,9 +69,19 @@ const WardenDashboard = () => {
 
     const load = async () => {
         try {
+            const safeFetch = async (promise, defaultValue) => {
+                try {
+                    return await promise;
+                } catch (err) {
+                    console.error("WardenDashboard fetch component error:", err);
+                    return defaultValue;
+                }
+            };
             const [rooms, bookings, complaints, notifs] = await Promise.all([
-                getAllRooms(), getAllBookingRequests(), getAllComplaints(),
-                getUserNotifications(currentUser.uid),
+                safeFetch(getAllRooms(), []),
+                safeFetch(getAllBookingRequests(), []),
+                safeFetch(getAllComplaints(), []),
+                safeFetch(getUserNotifications(currentUser.uid), []),
             ]);
             setData({ rooms, bookings, complaints });
             setNotifications(notifs);

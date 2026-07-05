@@ -108,10 +108,32 @@ export const updateBookingStatus = async (bookingId, status, roomId) => {
             status,
             updated_at: Timestamp.now()
         });
-        // If approved, mark room as unavailable
-        if (status === 'approved' && roomId) {
-            await updateDoc(doc(db, 'rooms', roomId), { is_available: false });
+        
+        // If approved, mark room as unavailable and create an allocation record
+        if (status === 'approved') {
+            if (roomId) {
+                await updateDoc(doc(db, 'rooms', roomId), { is_available: false });
+            }
+            
+            // Fetch booking details to create the allocation document
+            const bookingDoc = await getDoc(doc(db, 'bookings', bookingId));
+            if (bookingDoc.exists()) {
+                const b = bookingDoc.data();
+                await addDoc(collection(db, 'allocations'), {
+                    student_id: b.student_id || '',
+                    student_name: b.student_name || '',
+                    student_email: b.student_email || '',
+                    matric_number: b.matric_number || '',
+                    room_id: b.room_id || '',
+                    room_number: b.room_number || '',
+                    hostel_id: b.hostel_id || '',
+                    hostel_name: b.hostel_name || '',
+                    status: 'active',
+                    allocated_date: Timestamp.now()
+                });
+            }
         }
+        
         // If declined, make room available again
         if (status === 'declined' && roomId) {
             await updateDoc(doc(db, 'rooms', roomId), { is_available: true });
