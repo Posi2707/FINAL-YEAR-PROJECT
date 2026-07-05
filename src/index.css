@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import "tailwindcss";
+
+/* ─── Base ─────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background-color: #F5F7FA;
+    color: #1e293b;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+  }
+}
+
+/* ─── Components ────────────────────────────────────── */
+@layer components {
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #1B3A6B 0%, #2e56a0 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 8px rgba(27,58,107,0.25);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #163060 0%, #1B3A6B 100%);
+    box-shadow: 0 4px 12px rgba(27,58,107,0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #C9A034 0%, #e8a91e 100%);
+    color: #1B3A6B;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(201,160,52,0.3);
+  }
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #a8831e 0%, #C9A034 100%);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-secondary:hover {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+  }
+
+  /* Cards */
+  .card {
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 4px 0 rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+    padding: 1.5rem;
+    transition: box-shadow 0.2s ease;
+  }
+  .card:hover { box-shadow: 0 4px 16px 0 rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05); }
+
+  .card-flat {
+    background-color: white;
+    border-radius: 0.75rem;
+    border: 1px solid #E2E8F0;
+    padding: 1.5rem;
+  }
+
+  /* Inputs */
+  .input-field {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #1e293b;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .input-field:focus {
+    border-color: #1B3A6B;
+    box-shadow: 0 0 0 3px rgba(27,58,107,0.12);
+  }
+  .input-field::placeholder { color: #94a3b8; }
+
+  /* Page header */
+  .page-header {
+    margin-bottom: 2rem;
+  }
+  .page-header h1 {
+    font-size: 1.875rem;
+    color: #1B3A6B;
+    line-height: 1.2;
+  }
+  .page-header p {
+    color: #64748b;
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Table */
+  .du-table {
+    width: 100%;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+  }
+  .du-table thead {
+    background: #F8FAFC;
+    border-bottom: 2px solid #E2E8F0;
+  }
+  .du-table thead th {
+    text-align: left;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .du-table tbody tr {
+    border-bottom: 1px solid #F1F5F9;
+    transition: background 0.15s;
+  }
+  .du-table tbody tr:hover { background: #F8FAFC; }
+  .du-table tbody td { padding: 0.875rem 1.25rem; color: #334155; }
+
+  /* Status badges */
+  .badge-pending  { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE68A; font-weight: 600; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+  .badge-approved { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; font-weight: 600; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+  .badge-declined { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; font-weight: 600; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+  .badge-info     { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; font-weight: 600; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+}
