@@ -82,7 +82,7 @@ const MyAttendance = () => {
                                 {records.map((r, i) => (
                                     <tr key={r.id} className="hover:bg-gray-50 transition duration-150">
                                         <td className="px-5 py-4 text-gray-400 font-semibold">{i + 1}</td>
-                                        <td className="px-5 py-4 font-bold text-gray-800">{r.date?.toDate?.()?.toLocaleDateString() || '—'}</td>
+                                        <td className="px-5 py-4 font-bold text-gray-800">{r.date?.toDate?.()?.toLocaleDateString() || r.recorded_date || '—'}</td>
                                         <td className="px-5 py-4 text-gray-600 font-medium">{r.check_in_time?.toDate?.()?.toLocaleTimeString() || '—'}</td>
                                         <td className="px-5 py-4 text-gray-600 font-semibold">Room {r.room_number || '—'}</td>
                                         <td className="px-5 py-4">

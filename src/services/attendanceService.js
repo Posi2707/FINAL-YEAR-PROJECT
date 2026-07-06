@@ -19,7 +19,9 @@ export const recordAttendance = async (attendanceData) => {
         const attendance = {
             ...attendanceData,
             check_in_time: Timestamp.now(),
-            date: Timestamp.now()
+            date: Timestamp.now(),
+            // recorded_date is a plain YYYY-MM-DD string passed in from the form for grouping
+            recorded_date: attendanceData.recorded_date || new Date().toISOString().split('T')[0],
         };
 
         return await addDoc(collection(db, 'attendance'), attendance);

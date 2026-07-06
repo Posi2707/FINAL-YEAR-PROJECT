@@ -1,6 +1,9 @@
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { logoutUser } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
+import { getAllAllocations } from '../services/hostelService';
+import { getAllComplaints } from '../services/complaintService';
 
 const Dashboard = () => {
     const { userData } = useAuth();
@@ -14,6 +17,36 @@ const Dashboard = () => {
             console.error('Error logging out:', error);
         }
     };
+
+    // Dashboard statistics state
+    const [totalRooms, setTotalRooms] = useState(0);
+    const [availableRooms, setAvailableRooms] = useState(0);
+    const [occupiedRooms, setOccupiedRooms] = useState(0);
+    const [pendingComplaints, setPendingComplaints] = useState(0);
+    const [statsLoading, setStatsLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            setStatsLoading(true);
+            try {
+                const allocations = await getAllAllocations();
+                const total = allocations?.length || 0;
+                const occupied = allocations?.filter(a => a.occupied).length || 0;
+                const available = total - occupied;
+                setTotalRooms(total);
+                setOccupiedRooms(occupied);
+                setAvailableRooms(available);
+                const complaints = await getAllComplaints();
+                const pending = complaints?.filter(c => c.status === 'pending').length || 0;
+                setPendingComplaints(pending);
+            } catch (e) {
+                console.error('Failed to load dashboard stats', e);
+            } finally {
+                setStatsLoading(false);
+            }
+        };
+        fetchStats();
+    }, [userData?.uid]);
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -149,21 +182,33 @@ const Dashboard = () => {
                 <div className="mt-8">
                     <h3 className="text-xl font-bold text-gray-900 mb-4">Quick Statistics</h3>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        {/* Total Rooms */}
                         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                             <p className="text-sm text-gray-600 mb-1">Total Rooms</p>
-                            <p className="text-3xl font-bold text-gray-900">--</p>
+                            <p className="text-3xl font-bold text-gray-900">
+                                {statsLoading ? <span className="animate-pulse bg-gray-200 h-6 w-12 inline-block rounded"></span> : totalRooms}
+                            </p>
                         </div>
+                        {/* Available Rooms */}
                         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                             <p className="text-sm text-gray-600 mb-1">Available Rooms</p>
-                            <p className="text-3xl font-bold text-green-600">--</p>
+                            <p className="text-3xl font-bold text-green-600">
+                                {statsLoading ? <span className="animate-pulse bg-gray-200 h-6 w-12 inline-block rounded"></span> : availableRooms}
+                            </p>
                         </div>
+                        {/* Occupied Rooms */}
                         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                             <p className="text-sm text-gray-600 mb-1">Occupied Rooms</p>
-                            <p className="text-3xl font-bold text-blue-600">--</p>
+                            <p className="text-3xl font-bold text-blue-600">
+                                {statsLoading ? <span className="animate-pulse bg-gray-200 h-6 w-12 inline-block rounded"></span> : occupiedRooms}
+                            </p>
                         </div>
+                        {/* Pending Complaints */}
                         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                             <p className="text-sm text-gray-600 mb-1">Pending Complaints</p>
-                            <p className="text-3xl font-bold text-red-600">--</p>
+                            <p className="text-3xl font-bold text-red-600">
+                                {statsLoading ? <span className="animate-pulse bg-gray-200 h-6 w-12 inline-block rounded"></span> : pendingComplaints}
+                            </p>
                         </div>
                     </div>
                 </div>
