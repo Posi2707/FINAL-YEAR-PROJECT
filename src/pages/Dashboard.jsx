@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { logoutUser } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
-import { getAllAllocations } from '../services/hostelService';
+import { getAllAllocations, getAllRooms } from '../services/hostelService';
 import { getAllComplaints } from '../services/complaintService';
 
 const Dashboard = () => {
@@ -29,13 +29,17 @@ const Dashboard = () => {
         const fetchStats = async () => {
             setStatsLoading(true);
             try {
+                // Fetch total rooms
+                const rooms = await getAllRooms();
+                const total = rooms?.length || 0;
+                // Fetch allocations (active room assignments)
                 const allocations = await getAllAllocations();
-                const total = allocations?.length || 0;
-                const occupied = allocations?.filter(a => a.occupied).length || 0;
+                const occupied = allocations?.filter(a => a.status === 'active').length || 0;
                 const available = total - occupied;
                 setTotalRooms(total);
                 setOccupiedRooms(occupied);
                 setAvailableRooms(available);
+                // Fetch pending complaints
                 const complaints = await getAllComplaints();
                 const pending = complaints?.filter(c => c.status === 'pending').length || 0;
                 setPendingComplaints(pending);
